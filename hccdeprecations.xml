@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+  <name>Systeem - PHP-deprecationfilter</name>
+  <author>PHP-deprecationfilter</author>
+  <creationDate>2026-12</creationDate>
+  <license>GNU General Public License version 2 or later</license>
+  <version>1.0.1</version>
+  <description>Onderdrukt E_DEPRECATED en E_USER_DEPRECATED voor de opgegeven bronbestanden. Overige meldingen blijven via de bestaande foutafhandeling lopen.</description>
+  <namespace path="src">Hcc\Plugin\System\Hccdeprecations</namespace>
+  <files>
+    <folder plugin="hccdeprecations">services</folder>
+    <folder>src</folder>
+  </files>
+  <config>
+    <fields name="params">
+      <fieldset name="basic" label="Meldingen filteren">
+        <field name="paths" type="textarea" rows="10" cols="75" class="input-xxlarge" filter="string"
+          label="Paden waarvoor deprecationmeldingen worden onderdrukt"
+          default="administrator/components/com_docman/database"
+          description="Eén bestaande map of één bestand per regel, relatief aan de Joomla-hoofdmap. Submappen tellen mee. Gebruik / tussen mapnamen. Geen jokertekens, absolute paden of .. gebruiken. Ongeldige regels worden overgeslagen. Laat het veld leeg om alle meldingen door te laten." />
+      </fieldset>
+    </fields>
+  </config>
+</extension>
